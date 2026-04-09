@@ -6,9 +6,9 @@ import { formatDate } from '../utils/formatDate';
 import { isTaskOverdue } from '../utils/taskHelpers';
 
 const TaskCard = ({ task, onDelete, onToggleComplete, showOwner = false }) => (
-  <div className="card p-5">
+  <div className="card card-hover overflow-hidden p-5">
     <div className="flex items-start justify-between gap-4">
-      <div>
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-lg font-bold text-slate-900">{task.title}</h3>
           {isTaskOverdue(task) ? (
@@ -17,7 +17,7 @@ const TaskCard = ({ task, onDelete, onToggleComplete, showOwner = false }) => (
             </span>
           ) : null}
         </div>
-        <p className="mt-2 line-clamp-2 text-sm text-slate-500">{task.description}</p>
+        <p className="mt-2 line-clamp-2 text-sm leading-7 text-slate-500">{task.description}</p>
       </div>
       <div className="flex gap-2">
         <PriorityBadge priority={task.priority} />
@@ -31,7 +31,7 @@ const TaskCard = ({ task, onDelete, onToggleComplete, showOwner = false }) => (
       </span>
     </div>
 
-    <div className="mt-4 flex items-center gap-2 text-sm text-slate-500">
+    <div className="mt-5 flex items-center gap-2 text-sm text-slate-500">
       <FiCalendar className="text-brand-500" />
       <span>Due: {formatDate(task.dueDate)}</span>
     </div>
@@ -52,7 +52,7 @@ const TaskCard = ({ task, onDelete, onToggleComplete, showOwner = false }) => (
       </div>
     ) : null}
 
-    <div className="mt-5 flex flex-wrap gap-2">
+    <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
       <Link to={`/tasks/${task._id}`} className="btn-secondary">
         <FiEye />
         View

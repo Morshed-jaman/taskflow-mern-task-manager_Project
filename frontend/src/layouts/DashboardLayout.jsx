@@ -26,6 +26,7 @@ const DashboardLayout = () => {
 
   return (
     <div className="min-h-screen bg-slate-100/80">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(53,99,233,0.12),transparent_18%),radial-gradient(circle_at_85%_20%,rgba(15,118,110,0.08),transparent_14%)]" />
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -35,38 +36,40 @@ const DashboardLayout = () => {
       />
 
       <div className="lg:pl-72">
-        <header className="sticky top-0 z-30 border-b border-white/60 bg-slate-50/80 backdrop-blur">
+        <header className="sticky top-0 z-30 bg-slate-50/75 py-4 backdrop-blur">
           <div className="container-page flex h-20 items-center justify-between">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setSidebarOpen(true)}
-                className="btn-secondary lg:hidden"
-              >
-                <FiMenu />
-              </button>
-              <div>
-                <p className="text-sm font-semibold text-brand-600">Workspace</p>
-                <h1 className="text-lg font-bold text-slate-900">
-                  {location.pathname.startsWith('/tasks') ? 'Task Management' : 'TaskFlow Dashboard'}
-                </h1>
+            <div className="card flex h-full w-full items-center justify-between rounded-[28px] px-5 sm:px-6">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(true)}
+                  className="btn-secondary lg:hidden"
+                >
+                  <FiMenu />
+                </button>
+                <div>
+                  <p className="section-kicker">Workspace</p>
+                  <h1 className="text-lg font-bold text-slate-900">
+                    {location.pathname.startsWith('/tasks') ? 'Task Management' : 'TaskFlow Dashboard'}
+                  </h1>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-center gap-4">
-              <div className="hidden text-right sm:block">
-                <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
-                <p className="text-xs text-slate-500 capitalize">{user?.role}</p>
+              <div className="flex items-center gap-4">
+                <div className="hidden text-right sm:block">
+                  <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
+                  <p className="text-xs text-slate-500 capitalize">{user?.role}</p>
+                </div>
+                <Link to="/tasks/create" className="btn-primary hidden sm:inline-flex">
+                  <FiPlusCircle />
+                  New Task
+                </Link>
               </div>
-              <Link to="/tasks/create" className="btn-primary hidden sm:inline-flex">
-                <FiPlusCircle />
-                New Task
-              </Link>
             </div>
           </div>
         </header>
 
-        <main className="container-page py-8">
+        <main className="container-page relative py-8">
           <Outlet />
         </main>
       </div>

@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { FiAlertCircle, FiCheckCircle, FiClock, FiList, FiTrendingUp } from 'react-icons/fi';
+import { FiAlertCircle, FiArrowRight, FiCheckCircle, FiClock, FiList, FiTarget, FiTrendingUp } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import DashboardCard from '../components/DashboardCard';
@@ -65,16 +65,66 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="content-shell">
       <PageHeader
         title={`Welcome back, ${user?.name?.split(' ')[0] || 'User'}`}
         subtitle="Here is a snapshot of your productivity and current task progress."
+        eyebrow="Personal Dashboard"
         action={
           <Link to="/tasks/create" className="btn-primary">
             Create Task
           </Link>
         }
       />
+
+      <div className="panel overflow-hidden">
+        <div className="grid gap-8 xl:grid-cols-[1.15fr,0.85fr]">
+          <div>
+            <div className="flex flex-wrap gap-2">
+              <span className="stat-chip">Completion {stats.completionPercentage}%</span>
+              <span className="stat-chip">Overdue {stats.overdueTasks}</span>
+              <span className="stat-chip">Active {stats.inProgressTasks}</span>
+            </div>
+            <h2 className="mt-5 text-3xl font-bold text-slate-900 sm:text-4xl">
+              Keep momentum strong and make the next task obvious.
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500">
+              Your workspace is organized around what matters most: total workload, active progress, and what needs attention before it slips overdue.
+            </p>
+
+            <div className="mt-8">
+              <div className="mb-3 flex items-center justify-between text-sm font-semibold text-slate-700">
+                <span>Overall progress</span>
+                <span>{stats.completionPercentage}% complete</span>
+              </div>
+              <div className="h-4 rounded-full bg-slate-100">
+                <div
+                  className="h-4 rounded-full bg-gradient-to-r from-brand-500 via-brand-600 to-accent-500"
+                  style={{ width: `${stats.completionPercentage}%` }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-1">
+            <div className="rounded-[28px] bg-slate-950 p-5 text-white">
+              <p className="text-sm text-slate-300">Current focus</p>
+              <p className="mt-3 text-3xl font-bold">{stats.inProgressTasks}</p>
+              <p className="mt-2 text-sm text-slate-300">Tasks actively moving right now</p>
+            </div>
+            <div className="rounded-[28px] bg-brand-50 p-5">
+              <p className="text-sm font-semibold text-brand-700">Completed work</p>
+              <p className="mt-3 text-3xl font-bold text-brand-700">{stats.completedTasks}</p>
+              <p className="mt-2 text-sm text-brand-700">Finished tasks in your workspace</p>
+            </div>
+            <div className="rounded-[28px] bg-rose-50 p-5">
+              <p className="text-sm font-semibold text-rose-700">Attention needed</p>
+              <p className="mt-3 text-3xl font-bold text-rose-800">{stats.overdueTasks}</p>
+              <p className="mt-2 text-sm text-rose-700">Tasks waiting past deadline</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <DashboardCard title="Total Tasks" value={stats.totalTasks} icon={<FiList className="text-xl" />} />
@@ -117,8 +167,9 @@ const Dashboard = () => {
               <h2 className="text-xl font-bold">Recent Tasks</h2>
               <p className="mt-1 text-sm text-slate-500">The latest items added to your workspace.</p>
             </div>
-            <Link to="/tasks" className="text-sm font-semibold text-brand-600">
+            <Link to="/tasks" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600">
               View all
+              <FiArrowRight />
             </Link>
           </div>
 
@@ -135,7 +186,7 @@ const Dashboard = () => {
                 <Link
                   key={task._id}
                   to={`/tasks/${task._id}`}
-                  className="block rounded-3xl border border-slate-100 bg-slate-50/90 p-4 transition hover:border-brand-100 hover:bg-brand-50/40"
+                  className="block rounded-3xl border border-slate-100 bg-slate-50/90 p-4 transition hover:-translate-y-0.5 hover:border-brand-100 hover:bg-brand-50/40"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -181,13 +232,30 @@ const Dashboard = () => {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-3xl bg-brand-50 p-4">
                 <p className="text-sm font-semibold text-brand-700">Focus now</p>
-                <p className="mt-2 text-2xl font-bold text-brand-800">{stats.inProgressTasks}</p>
+                <p className="mt-2 text-2xl font-bold text-brand-700">{stats.inProgressTasks}</p>
                 <p className="mt-1 text-sm text-brand-700">Tasks currently active</p>
               </div>
               <div className="rounded-3xl bg-rose-50 p-4">
                 <p className="text-sm font-semibold text-rose-700">Needs attention</p>
                 <p className="mt-2 text-2xl font-bold text-rose-800">{stats.overdueTasks}</p>
                 <p className="mt-1 text-sm text-rose-700">Overdue tasks pending</p>
+              </div>
+            </div>
+
+            <div className="subtle-divider" />
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Total</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900">{stats.totalTasks}</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Pending</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900">{stats.pendingTasks}</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Rate</p>
+                <p className="mt-2 text-2xl font-bold text-slate-900">{stats.completionPercentage}%</p>
               </div>
             </div>
           </div>
@@ -228,6 +296,54 @@ const Dashboard = () => {
                 <Bar dataKey="value" radius={[12, 12, 0, 0]} fill="#3563e9" />
               </BarChart>
             </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        <div className="card p-6">
+          <div className="flex items-center gap-3">
+            <div className="rounded-2xl bg-brand-50 p-3 text-brand-600">
+              <FiTarget className="text-xl" />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold">Productivity Tips</h2>
+              <p className="text-sm text-slate-500">Small signals to help you act faster.</p>
+            </div>
+          </div>
+          <div className="mt-5 grid gap-3">
+            <div className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+              Prioritize your overdue tasks first to protect your completion rate.
+            </div>
+            <div className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+              Use tags and categories together so large task lists stay easy to scan later.
+            </div>
+            <div className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+              Move tasks into In Progress only when you are actively working on them.
+            </div>
+          </div>
+        </div>
+
+        <div className="card p-6">
+          <h2 className="text-xl font-bold">Quick Actions</h2>
+          <p className="mt-1 text-sm text-slate-500">Jump straight into the most common flows.</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link to="/tasks/create" className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-200 hover:bg-brand-50/30">
+              <p className="font-semibold text-slate-900">Create a task</p>
+              <p className="mt-1 text-sm text-slate-500">Capture a new work item with full details.</p>
+            </Link>
+            <Link to="/tasks" className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-200 hover:bg-brand-50/30">
+              <p className="font-semibold text-slate-900">Review tasks</p>
+              <p className="mt-1 text-sm text-slate-500">Search, sort, and manage your task list.</p>
+            </Link>
+            <Link to="/profile" className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-200 hover:bg-brand-50/30">
+              <p className="font-semibold text-slate-900">Update profile</p>
+              <p className="mt-1 text-sm text-slate-500">Edit your details or change your password.</p>
+            </Link>
+            <Link to="/tasks" className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-200 hover:bg-brand-50/30">
+              <p className="font-semibold text-slate-900">Focus pending work</p>
+              <p className="mt-1 text-sm text-slate-500">Check what still needs to be started.</p>
+            </Link>
           </div>
         </div>
       </div>

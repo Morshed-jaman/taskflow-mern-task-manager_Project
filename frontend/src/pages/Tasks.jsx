@@ -13,6 +13,7 @@ import TaskTable from '../components/TaskTable';
 import { useTasks } from '../context/TaskContext';
 import {
   getErrorMessage,
+  getTaskStats,
   normalizeTaskPayload,
   TASK_CATEGORY_OPTIONS,
   TASK_PRIORITY_OPTIONS,
@@ -64,6 +65,7 @@ const Tasks = () => {
   ]);
 
   const visibleTasks = useMemo(() => tasks, [tasks]);
+  const stats = useMemo(() => getTaskStats(visibleTasks), [visibleTasks]);
 
   const handleFilterChange = (event) => {
     const { name, value } = event.target;
@@ -109,10 +111,11 @@ const Tasks = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="content-shell">
       <PageHeader
         title="My Tasks"
         subtitle="Search, filter, and manage all of your tasks in one place."
+        eyebrow="Task Library"
         action={
           <Link to="/tasks/create" className="btn-primary">
             <FiPlusCircle />
@@ -120,6 +123,39 @@ const Tasks = () => {
           </Link>
         }
       />
+
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="card p-5">
+          <p className="text-sm font-semibold text-slate-500">Visible Tasks</p>
+          <p className="mt-2 text-3xl font-bold text-slate-900">{visibleTasks.length}</p>
+        </div>
+        <div className="card p-5">
+          <p className="text-sm font-semibold text-slate-500">Completed</p>
+          <p className="mt-2 text-3xl font-bold text-emerald-600">{stats.completedTasks}</p>
+        </div>
+        <div className="card p-5">
+          <p className="text-sm font-semibold text-slate-500">In Progress</p>
+          <p className="mt-2 text-3xl font-bold text-brand-600">{stats.inProgressTasks}</p>
+        </div>
+        <div className="card p-5">
+          <p className="text-sm font-semibold text-slate-500">Overdue</p>
+          <p className="mt-2 text-3xl font-bold text-rose-600">{stats.overdueTasks}</p>
+        </div>
+      </div>
+
+      <div className="panel space-y-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="section-kicker">Task Controls</p>
+            <h2 className="mt-2 text-2xl font-bold text-slate-900">Search faster, filter smarter, stay focused</h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {filters.status ? <span className="stat-chip">Status: {filters.status}</span> : null}
+            {filters.priority ? <span className="stat-chip">Priority: {filters.priority}</span> : null}
+            {filters.category ? <span className="stat-chip">Category: {filters.category}</span> : null}
+            {filters.search.trim() ? <span className="stat-chip">Search: {filters.search.trim()}</span> : null}
+          </div>
+        </div>
 
       <SearchBar
         value={filters.search}
@@ -136,6 +172,7 @@ const Tasks = () => {
         categoryOptions={TASK_CATEGORY_OPTIONS}
         sortOptions={TASK_SORT_OPTIONS}
       />
+      </div>
 
       {visibleTasks.length === 0 ? (
         <EmptyState
@@ -145,7 +182,7 @@ const Tasks = () => {
           actionTo="/tasks/create"
         />
       ) : (
-        <>
+        <div className="space-y-5">
           <div className="space-y-4 lg:hidden">
             {visibleTasks.map((task) => (
               <TaskCard
@@ -158,7 +195,7 @@ const Tasks = () => {
           </div>
 
           <TaskTable tasks={visibleTasks} onDelete={setSelectedTask} onToggleComplete={handleToggleComplete} />
-        </>
+        </div>
       )}
 
       <ConfirmModal

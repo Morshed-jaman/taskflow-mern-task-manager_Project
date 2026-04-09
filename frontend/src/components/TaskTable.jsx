@@ -6,9 +6,10 @@ import { formatDate } from '../utils/formatDate';
 import { isTaskOverdue } from '../utils/taskHelpers';
 
 const TaskTable = ({ tasks, onDelete, onToggleComplete, showOwner = false }) => (
-  <div className="card hidden overflow-x-auto lg:block">
+  <div className="card hidden overflow-hidden lg:block">
+    <div className="overflow-x-auto">
     <table className="min-w-full text-left text-sm">
-      <thead className="border-b border-slate-100 bg-slate-50/80 text-slate-500">
+      <thead className="border-b border-slate-100 bg-slate-50/90 text-slate-500">
         <tr>
           <th className="px-6 py-4 font-semibold">Task</th>
           <th className="px-6 py-4 font-semibold">Status</th>
@@ -21,9 +22,9 @@ const TaskTable = ({ tasks, onDelete, onToggleComplete, showOwner = false }) => 
       </thead>
       <tbody>
         {tasks.map((task) => (
-          <tr key={task._id} className="border-b border-slate-100 last:border-none">
+          <tr key={task._id} className="border-b border-slate-100 transition hover:bg-slate-50/60 last:border-none">
             <td className="px-6 py-4">
-              <div className="max-w-xs">
+              <div className="max-w-sm">
                 <div className="flex items-center gap-2">
                   <p className="font-semibold text-slate-900">{task.title}</p>
                   {isTaskOverdue(task) ? (
@@ -76,6 +77,7 @@ const TaskTable = ({ tasks, onDelete, onToggleComplete, showOwner = false }) => 
         ))}
       </tbody>
     </table>
+    </div>
   </div>
 );
 
